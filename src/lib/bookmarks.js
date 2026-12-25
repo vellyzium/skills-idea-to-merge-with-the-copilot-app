@@ -32,8 +32,8 @@ export function parseStoredBookmarks(raw) {
       if (typeof entry.url !== 'string' || typeof entry.slug !== 'string') return [];
       if (!/^mona-[a-z\d]+$/i.test(entry.slug)) return [];
 
-      const url = entry.url.trim();
-      return normalizeUrl(url) ? [{ url, slug: entry.slug }] : [];
+      const url = normalizeUrl(entry.url);
+      return url ? [{ url, slug: entry.slug }] : [];
     });
   } catch {
     return [];

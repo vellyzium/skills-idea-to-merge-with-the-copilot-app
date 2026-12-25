@@ -40,7 +40,17 @@ test('drops malformed entries and keeps valid bookmark objects', () => {
   ]);
 
   assert.deepEqual(parseStoredBookmarks(stored), [
-    { url: 'https://example.com', slug: 'mona-7fk2' },
+    { url: 'https://example.com/', slug: 'mona-7fk2' },
+  ]);
+});
+
+test('canonicalizes a scheme-less stored URL', () => {
+  const stored = JSON.stringify([
+    { url: 'example.com', slug: 'mona-7fk2' },
+  ]);
+
+  assert.deepEqual(parseStoredBookmarks(stored), [
+    { url: 'https://example.com/', slug: 'mona-7fk2' },
   ]);
 });
 
